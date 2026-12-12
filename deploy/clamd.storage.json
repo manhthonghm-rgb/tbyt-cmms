@@ -1,0 +1,6 @@
+{
+  "tenant": "cmms-operational",
+  "compression_enabled": false,
+  "scanner_mode": "server-clamd",
+  "clamd_socket": "/var/data/scanner/clamd.sock"
+}

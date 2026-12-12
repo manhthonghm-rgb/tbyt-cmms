@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CMMS | __ORGANIZATION__</title><meta name="theme-color" content="#85CED1"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reports.css"><link rel="stylesheet" href="/inspection-animate.css"></head>
+<body>
+<a class="workspace-skip" href="#main">Đi đến nội dung chính</a>
+<header class="topbar workspace-header">
+  <a class="workspace-brand" href="/" aria-label="CMMS — Trang chủ"><img src="/mark.svg" width="58" height="58" alt="Logo __ORGANIZATION__"><span><b class="workspace-brand-full">__ORGANIZATION__</b><b class="workspace-brand-short">CMMS</b><small class="workspace-motto">Quản lý thiết bị y tế</small><small class="workspace-region">Community</small></span></a>
+  <div class="workspace-location"><small>KHÔNG GIAN LÀM VIỆC</small><span class="crumb"><b id="crumb">Tổng quan</b></span></div>
+  <label class="role-label" for="actor">Đang kiểm tra phiên<select id="actor" disabled><option value="">Chờ xác nhận truy cập</option></select></label>
+</header>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Trang đầu"><img class="brand-logo" src="/mark.svg" width="54" height="54" alt="Logo __ORGANIZATION__"><span class="brand-copy"><b>CMMS</b><small>Quản trị thiết bị y tế</small><small class="brand-hospital">__ORGANIZATION__</small></span></a>
+    <div class="env"><span class="dot"></span> ĐANG KẾT NỐI HỆ THỐNG</div>
+    <button type="button" class="workspace-menu-toggle" id="workspace-menu-toggle" aria-expanded="false" aria-controls="workspace-nav"><span aria-hidden="true">☰</span> Phân hệ <span aria-hidden="true">⌄</span></button>
+    <nav id="workspace-nav" aria-label="Điều hướng">
+      <button disabled data-page="overview" class="nav active"><span>▦</span> Tổng quan</button>
+      <button disabled data-page="reports" class="nav"><span>▤</span> Báo cáo</button>
+      <button disabled data-page="department" class="nav"><span>✓</span> Thiết bị tại khoa</button>
+      <button disabled data-page="registry" class="nav"><span>▥</span> Danh mục tài sản</button>
+      <button disabled data-page="logbook" class="nav"><span>▤</span> Sổ lý lịch</button>
+      <button disabled data-page="orders" class="nav"><span>↻</span> Báo hỏng &amp; sửa chữa</button>
+      <button disabled data-page="maintenance" class="nav" hidden><span>↻</span> Bảo trì, bảo dưỡng <b id="pm-reminder-badge" hidden></b></button>
+      <button disabled data-page="certification" class="nav"><span>◷</span> Kiểm định</button>
+      <button disabled data-page="contracts" class="nav" hidden><span>▤</span> Hợp đồng &amp; Bảo hành</button>
+      <button disabled data-page="liquidation" class="nav"><span>▣</span> Kho thanh lý</button>
+      <button disabled data-page="catalogs" class="nav"><span>☷</span> Đơn vị &amp; nhân sự</button>
+      <button disabled data-page="audit" class="nav"><span>◷</span> Nhật ký</button>
+    </nav>
+    <div class="sidebar-foot"><strong>Đang kiểm tra truy cập</strong><p>Chế độ và quyền được xác nhận từ máy chủ trước khi mở hồ sơ.</p></div>
+  </aside>
+  <div class="workspace">
+    <div class="notice"><span class="notice-icon">i</span><p>Đang xác nhận kết nối, phiên đăng nhập và phạm vi truy cập.</p></div>
+    <main id="main" tabindex="-1"><div class="empty"><h1>Đang mở không gian làm việc</h1><p>Đang tải hồ sơ và phạm vi truy cập của bạn…</p></div></main>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+<dialog id="action-dialog"><form id="action-form"><div class="dialog-head"><div><small>THAO TÁC HỒ SƠ</small><h2 id="action-title"></h2></div><button type="button" id="close-dialog" class="icon-button" aria-label="Đóng">×</button></div><div id="action-fields"></div><label class="ack"><input type="checkbox" name="simulation_ack" required> Xác nhận thao tác theo phạm vi hiện tại.</label><p id="form-error" class="form-error" role="alert"></p><div class="dialog-foot"><button type="button" id="cancel-action" class="btn secondary">Đóng / giữ nội dung</button><button class="btn primary" type="submit">Lưu bước</button></div></form></dialog>
+<script src="/time.js"></script>
+<script src="/app.js"></script>
+<!-- workspace-scripts-start -->
+<script src="/dashboard.js"></script>
+<script src="/work-drafts.js"></script>
+<script src="/workspace.js"></script>
+<script src="/list-query.js"></script>
+<script src="/composition.js"></script>
+<script src="/registry.js"></script>
+<script src="/liquidation.js"></script>
+<script src="/repair.js"></script>
+<script src="/forms.js"></script>
+<script src="/logbook.js"></script>
+<script src="/maintenance.js"></script>
+<script src="/standard.js"></script>
+<script src="/assignment.js"></script>
+<script src="/ui-polish.js"></script>
+<!-- workspace-scripts-end -->
+</body></html>

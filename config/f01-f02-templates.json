@@ -1,0 +1,25 @@
+{
+  "version": "CLEAN_BLANK_UNCONFIRMED_20261006",
+  "institution_name": "",
+  "issuance": "UNCONFIRMED",
+  "templates": {
+    "F01": {
+      "path": "templates/F01-proposal-f56d4ab99737.docx",
+      "sha256": "a4e3073cd5d30f5b9be8d986d0e639f93363f98c4a35014d1e3ef1aa6e68d65e",
+      "bytes": 36377,
+      "source_filename": "F01_Phieu_bao_hong_TBYT.docx",
+      "classification": "SANITIZED_BLANK_PROPOSAL_NOT_ISSUED"
+    },
+    "F02": {
+      "path": "templates/F02-proposal-2c3b5d9add15.docx",
+      "sha256": "7cc89f49d70e2fba418525cf7082360439c39008810b059e85042e5d32ae195c",
+      "bytes": 36668,
+      "source_filename": "F02_Bien_ban_kiem_tra_TBYT.docx",
+      "classification": "SANITIZED_BLANK_PROPOSAL_NOT_ISSUED"
+    }
+  },
+  "mapping": {
+    "path": "config/repair-form-fields.json",
+    "classification": "TECHNICAL_FIELDS_ONLY"
+  }
+}

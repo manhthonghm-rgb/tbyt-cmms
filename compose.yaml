@@ -1,0 +1,46 @@
+x-local: &local
+  read_only: true
+  tmpfs:
+    - /tmp:rw,nosuid,nodev,noexec,size=768m,mode=1777
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [isolated]
+  init: true
+services:
+  app:
+    <<: *local
+    build:
+      context: .
+      target: runtime
+    environment:
+      CMMS_ORGANIZATION: ${CMMS_ORGANIZATION:-CMMS Community}
+      CMMS_DATA_ROOT: /var/data/cmms
+      CMMS_CONTAINER: local
+      PORT: ${CMMS_PORT:-18790}
+    ports:
+      - "127.0.0.1:${CMMS_PORT:-18790}:${CMMS_PORT:-18790}"
+    volumes:
+      - records:/var/data/cmms
+  demo:
+    <<: *local
+    profiles: [demo]
+    build:
+      context: .
+      target: demo
+    environment:
+      CMMS_ORGANIZATION: ${CMMS_ORGANIZATION:-CMMS Community}
+      CMMS_DEMO: isolated
+      PORT: ${CMMS_DEMO_PORT:-18791}
+    ports:
+      - "127.0.0.1:${CMMS_DEMO_PORT:-18791}:${CMMS_DEMO_PORT:-18791}"
+  check:
+    <<: *local
+    profiles: [test]
+    build:
+      context: .
+      target: check
+networks:
+  isolated:
+    driver: bridge
+volumes:
+  records:

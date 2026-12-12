@@ -1,0 +1,215 @@
+{
+  "source": "Minh họa • Synthetic slots. Configure before use.",
+  "normal_minutes": 120,
+  "urgent_minutes": 30,
+  "members": [
+    {
+      "key": "tech_01",
+      "name": "Kỹ thuật viên mẫu 01",
+      "group": "1",
+      "departments": [
+        [
+          "UNIT01",
+          "Khoa mẫu 01"
+        ],
+        [
+          "UNIT02",
+          "Khoa mẫu 02"
+        ],
+        [
+          "UNIT03",
+          "Khoa mẫu 03"
+        ],
+        [
+          "UNIT04",
+          "Khoa mẫu 04"
+        ]
+      ]
+    },
+    {
+      "key": "tech_02",
+      "name": "Kỹ thuật viên mẫu 02",
+      "group": "1",
+      "departments": [
+        [
+          "UNIT05",
+          "Khoa mẫu 05"
+        ],
+        [
+          "UNIT06",
+          "Khoa mẫu 06"
+        ],
+        [
+          "UNIT07",
+          "Khoa mẫu 07"
+        ]
+      ]
+    },
+    {
+      "key": "tech_03",
+      "name": "Kỹ thuật viên mẫu 03",
+      "group": "1",
+      "departments": [
+        [
+          "UNIT08",
+          "Khoa mẫu 08"
+        ],
+        [
+          "UNIT09",
+          "Khoa mẫu 09"
+        ],
+        [
+          "UNIT10",
+          "Khoa mẫu 10"
+        ]
+      ]
+    },
+    {
+      "key": "tech_04",
+      "name": "Kỹ thuật viên mẫu 04",
+      "group": "2",
+      "departments": [
+        [
+          "UNIT11",
+          "Khoa mẫu 11"
+        ],
+        [
+          "UNIT12",
+          "Khoa mẫu 12"
+        ],
+        [
+          "UNIT13",
+          "Khoa mẫu 13"
+        ],
+        [
+          "UNIT14",
+          "Khoa mẫu 14"
+        ],
+        [
+          "UNIT15",
+          "Khoa mẫu 15"
+        ],
+        [
+          "UNIT16",
+          "Khoa mẫu 16"
+        ]
+      ]
+    },
+    {
+      "key": "tech_05",
+      "name": "Kỹ thuật viên mẫu 05",
+      "group": "2",
+      "departments": [
+        [
+          "UNIT17",
+          "Khoa mẫu 17"
+        ],
+        [
+          "UNIT18",
+          "Khoa mẫu 18"
+        ],
+        [
+          "UNIT19",
+          "Khoa mẫu 19"
+        ],
+        [
+          "UNIT20",
+          "Khoa mẫu 20"
+        ],
+        [
+          "UNIT21",
+          "Khoa mẫu 21"
+        ],
+        [
+          "UNIT22",
+          "Khoa mẫu 22"
+        ]
+      ]
+    },
+    {
+      "key": "tech_06",
+      "name": "Kỹ thuật viên mẫu 06",
+      "group": "3",
+      "departments": [
+        [
+          "UNIT23",
+          "Khoa mẫu 23"
+        ],
+        [
+          "UNIT24",
+          "Khoa mẫu 24"
+        ],
+        [
+          "UNIT25",
+          "Khoa mẫu 25"
+        ],
+        [
+          "UNIT26",
+          "Khoa mẫu 26"
+        ],
+        [
+          "UNIT27",
+          "Khoa mẫu 27"
+        ],
+        [
+          "UNIT28",
+          "Khoa mẫu 28"
+        ]
+      ]
+    },
+    {
+      "key": "tech_07",
+      "name": "Kỹ thuật viên mẫu 07",
+      "group": "3",
+      "departments": [
+        [
+          "UNIT29",
+          "Khoa mẫu 29"
+        ],
+        [
+          "UNIT30",
+          "Khoa mẫu 30"
+        ],
+        [
+          "UNIT31",
+          "Khoa mẫu 31"
+        ],
+        [
+          "UNIT32",
+          "Khoa mẫu 32"
+        ],
+        [
+          "UNIT33",
+          "Khoa mẫu 33"
+        ],
+        [
+          "UNIT34",
+          "Khoa mẫu 34"
+        ]
+      ]
+    },
+    {
+      "key": "tech_08",
+      "name": "Kỹ thuật viên mẫu 08",
+      "group": "4",
+      "departments": [
+        [
+          "UNIT35",
+          "Khoa mẫu 35"
+        ],
+        [
+          "UNIT36",
+          "Khoa mẫu 36"
+        ],
+        [
+          "UNIT37",
+          "Khoa mẫu 37"
+        ],
+        [
+          "UNIT38",
+          "Khoa mẫu 38"
+        ]
+      ]
+    }
+  ]
+}

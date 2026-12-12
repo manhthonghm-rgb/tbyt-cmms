@@ -1,0 +1,9 @@
+# CI-only full runtime constraints; application lock files remain authoritative.
+openpyxl==3.1.5
+Pillow==12.3.0
+pypdf==6.21.2
+reportlab==4.4.9
+lxml==6.1.1
+zxing-cpp==2.3.0
+et-xmlfile==2.0.0
+charset-normalizer==3.5.2

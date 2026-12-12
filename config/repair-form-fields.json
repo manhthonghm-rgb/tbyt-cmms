@@ -1,0 +1,293 @@
+{
+  "source": "Community technical field dictionary",
+  "sha256": "68ee050efaf9c219edda353df3ed8dc3b9f575609d652750a62a40180c98c68c",
+  "original_templates_available": false,
+  "fields": [
+    {
+      "key": "document_date",
+      "label": "Ngày lập văn bản",
+      "scope": "F01/F03, QĐ/BB và tài liệu có ngày lập; F02/F04 vẫn giữ các mốc thực tế riêng.",
+      "row": 20
+    },
+    {
+      "key": "institution_name",
+      "label": "Tên đơn vị phát hành",
+      "scope": "Chung F01–F04",
+      "row": 22
+    },
+    {
+      "key": "recipient_department",
+      "label": "Đơn vị nhận/kính gửi",
+      "scope": "F01/F03; có thể nhiều người nhận, không tự cấp quyền duyệt",
+      "row": 23
+    },
+    {
+      "key": "requesting_department",
+      "label": "Khoa/phòng đề nghị hoặc lập phiếu",
+      "scope": "F01/F03",
+      "row": 24
+    },
+    {
+      "key": "event_location",
+      "label": "Địa điểm kiểm tra/lập biên bản",
+      "scope": "F02/F04; khác vị trí lắp đặt máy",
+      "row": 25
+    },
+    {
+      "key": "detected_at",
+      "label": "Thời điểm phát hiện hư hỏng",
+      "scope": "Riêng yêu cầu F01; liên kết sang F02/F03/F04",
+      "row": 35
+    },
+    {
+      "key": "reported_symptoms",
+      "label": "Hiện tượng lỗi được quan sát",
+      "scope": "Riêng yêu cầu F01; liên kết sang F02/F03/F04",
+      "row": 36
+    },
+    {
+      "key": "reported_error_codes",
+      "label": "Mã lỗi hiển thị",
+      "scope": "Riêng yêu cầu F01; liên kết sang F02/F03/F04",
+      "row": 37
+    },
+    {
+      "key": "occurrence_context",
+      "label": "Hoàn cảnh phát sinh lỗi",
+      "scope": "Riêng yêu cầu F01; liên kết sang F02/F03/F04",
+      "row": 38
+    },
+    {
+      "key": "reported_device_state",
+      "label": "Tình trạng người báo ghi nhận",
+      "scope": "Riêng yêu cầu F01; liên kết sang F02/F03/F04",
+      "row": 39
+    },
+    {
+      "key": "reported_state_other",
+      "label": "Tình trạng khác",
+      "scope": "Riêng yêu cầu F01; liên kết sang F02/F03/F04",
+      "row": 40
+    },
+    {
+      "key": "priority_requested",
+      "label": "Mức ưu tiên đề nghị",
+      "scope": "Riêng yêu cầu F01; liên kết sang F02/F03/F04",
+      "row": 41
+    },
+    {
+      "key": "clinical_impact_reason",
+      "label": "Ảnh hưởng chuyên môn và lý do ưu tiên",
+      "scope": "Riêng yêu cầu F01; liên kết sang F02/F03/F04",
+      "row": 42
+    },
+    {
+      "key": "initial_actions",
+      "label": "Biện pháp ban đầu đã xử lý",
+      "scope": "Riêng yêu cầu F01; liên kết sang F02/F03/F04",
+      "row": 43
+    },
+    {
+      "key": "initial_actions_other",
+      "label": "Biện pháp khác đã thực hiện",
+      "scope": "Riêng yêu cầu F01; liên kết sang F02/F03/F04",
+      "row": 44
+    },
+    {
+      "key": "backup_availability",
+      "label": "Thiết bị dự phòng/thay thế",
+      "scope": "Riêng yêu cầu F01; liên kết sang F02/F03/F04",
+      "row": 45
+    },
+    {
+      "key": "request_content",
+      "label": "Nội dung đề nghị hỗ trợ/sửa chữa",
+      "scope": "Riêng yêu cầu F01; liên kết sang F02/F03/F04",
+      "row": 46
+    },
+    {
+      "key": "requested_at",
+      "label": "Thời điểm yêu cầu",
+      "scope": "Riêng yêu cầu F01; liên kết sang F02/F03/F04",
+      "row": 47
+    },
+    {
+      "key": "inspection_started_at",
+      "label": "Thời điểm bắt đầu kiểm tra",
+      "scope": "Riêng F02; kết luận nguồn cho dự trù/phương án, không tự cho phép sử dụng",
+      "row": 48
+    },
+    {
+      "key": "inspection_ended_at",
+      "label": "Thời điểm kết thúc kiểm tra",
+      "scope": "Riêng F02; kết luận nguồn cho dự trù/phương án, không tự cho phép sử dụng",
+      "row": 49
+    },
+    {
+      "key": "inspection_purpose",
+      "label": "Mục đích kiểm tra",
+      "scope": "Riêng F02; kết luận nguồn cho dự trù/phương án, không tự cho phép sử dụng",
+      "row": 50
+    },
+    {
+      "key": "inspection_purpose_other",
+      "label": "Mục đích kiểm tra khác",
+      "scope": "Riêng F02; kết luận nguồn cho dự trù/phương án, không tự cho phép sử dụng",
+      "row": 51
+    },
+    {
+      "key": "inspection_content",
+      "label": "Nội dung kiểm tra",
+      "scope": "Riêng F02; kết luận nguồn cho dự trù/phương án, không tự cho phép sử dụng",
+      "row": 52
+    },
+    {
+      "key": "inspection_conclusion",
+      "label": "Kết luận kiểm tra",
+      "scope": "Riêng F02; kết luận nguồn cho dự trù/phương án, không tự cho phép sử dụng",
+      "row": 53
+    },
+    {
+      "key": "page_count",
+      "label": "Số trang biên bản",
+      "scope": "Riêng F02; kết luận nguồn cho dự trù/phương án, không tự cho phép sử dụng",
+      "row": 54
+    },
+    {
+      "key": "attachment_count",
+      "label": "Số tài liệu kèm theo",
+      "scope": "Riêng F02; kết luận nguồn cho dự trù/phương án, không tự cho phép sử dụng",
+      "row": 55
+    },
+    {
+      "key": "copy_count",
+      "label": "Số bản lập",
+      "scope": "Riêng F02; kết luận nguồn cho dự trù/phương án, không tự cho phép sử dụng",
+      "row": 56
+    },
+    {
+      "key": "record_custody_location",
+      "label": "Nơi giữ biên bản",
+      "scope": "Riêng F02; kết luận nguồn cho dự trù/phương án, không tự cho phép sử dụng",
+      "row": 57
+    },
+    {
+      "key": "check_item",
+      "label": "Hạng mục kiểm tra sau sửa",
+      "scope": "Nhập một lần tại F02 khi kiểm tra Sau sửa chữa; F04 hiển thị theo postrepair_inspection_id, cùng thiết bị/công việc/phạm vi",
+      "row": 104
+    },
+    {
+      "key": "check_actual_result",
+      "label": "Kết quả kiểm tra thực tế",
+      "scope": "Nhập một lần tại F02 khi kiểm tra Sau sửa chữa; F04 hiển thị theo postrepair_inspection_id, cùng thiết bị/công việc/phạm vi",
+      "row": 105
+    },
+    {
+      "key": "check_assessment",
+      "label": "Đánh giá từng hạng mục",
+      "scope": "Nhập một lần tại F02 khi kiểm tra Sau sửa chữa; F04 hiển thị theo postrepair_inspection_id, cùng thiết bị/công việc/phạm vi",
+      "row": 106
+    },
+    {
+      "key": "not_applicable_reason",
+      "label": "Lý do không áp dụng",
+      "scope": "Nhập một lần tại F02 khi kiểm tra Sau sửa chữa; F04 hiển thị theo postrepair_inspection_id, cùng thiết bị/công việc/phạm vi",
+      "row": 107
+    },
+    {
+      "key": "check_evidence",
+      "label": "Phiếu đo/bằng chứng kiểm tra",
+      "scope": "Nhập một lần tại F02 khi kiểm tra Sau sửa chữa; F04 hiển thị theo postrepair_inspection_id, cùng thiết bị/công việc/phạm vi",
+      "row": 108
+    },
+    {
+      "key": "checked_at",
+      "label": "Thời điểm kiểm tra sau sửa",
+      "scope": "Nhập một lần tại F02 khi kiểm tra Sau sửa chữa; F04 hiển thị theo postrepair_inspection_id, cùng thiết bị/công việc/phạm vi",
+      "row": 109
+    },
+    {
+      "key": "check_acceptance_source",
+      "label": "Căn cứ/tiêu chí chấp nhận",
+      "scope": "Nhập một lần tại F02 khi kiểm tra Sau sửa chữa; F04 hiển thị theo postrepair_inspection_id, cùng thiết bị/công việc/phạm vi",
+      "row": 110
+    },
+    {
+      "key": "source_template_version",
+      "label": "Phiên bản mẫu dùng để lập/xuất",
+      "scope": "Mẫu F01–F04, QĐ, BB và sổ lý lịch.",
+      "row": 111
+    }
+  ],
+  "common": [
+    {
+      "key": "device_id",
+      "label": "Định danh nội bộ thiết bị",
+      "row": 6
+    },
+    {
+      "key": "asset_code",
+      "label": "Mã tài sản",
+      "row": 7
+    },
+    {
+      "key": "device_name",
+      "label": "Tên thiết bị",
+      "row": 8
+    },
+    {
+      "key": "serial_number",
+      "label": "Số máy (Serial)",
+      "row": 9
+    },
+    {
+      "key": "model",
+      "label": "Model",
+      "row": 10
+    },
+    {
+      "key": "manufacturer",
+      "label": "Hãng sản xuất",
+      "row": 11
+    },
+    {
+      "key": "device_unit",
+      "label": "Đơn vị tính thiết bị",
+      "row": 12
+    },
+    {
+      "key": "commissioned_year",
+      "label": "Năm đưa vào sử dụng",
+      "row": 13
+    },
+    {
+      "key": "device_department",
+      "label": "Đơn vị thiết bị trên biểu mẫu (vai trò theo nguồn)",
+      "row": 14
+    },
+    {
+      "key": "device_location",
+      "label": "Vị trí lắp đặt/sử dụng thiết bị",
+      "row": 15
+    },
+    {
+      "key": "request_id",
+      "label": "Mã yêu cầu",
+      "row": 16
+    },
+    {
+      "key": "work_order_id",
+      "label": "Mã Work Order (WO)",
+      "row": 17
+    },
+    {
+      "key": "document_id",
+      "label": "Định danh bản ghi biểu mẫu",
+      "row": 18
+    }
+  ],
+  "provided_proposed_templates_available": true,
+  "hospital_issuance_confirmed": false,
+  "template_registry": "f01-f02-templates.json"
+}

@@ -1,0 +1,5 @@
+# Preserve identical file bytes on all operating systems, including pinned inputs.
+* -text
+*.docx binary
+*.ttf binary
+*.jpg binary

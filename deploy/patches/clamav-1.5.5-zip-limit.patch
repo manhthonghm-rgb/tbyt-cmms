@@ -1,0 +1,35 @@
+diff --git a/libclamav/unzip.c b/libclamav/unzip.c
+--- a/libclamav/unzip.c
++++ b/libclamav/unzip.c
+@@ -164,6 +164,7 @@
+             }
+             if (res == 1) {
+                 if (ctx->engine->maxfilesize && csize > ctx->engine->maxfilesize) {
++                    cli_append_potentially_unwanted_if_heur_exceedsmax(ctx, "Heuristics.Limits.Exceeded.MaxFileSize");
+                     cli_dbgmsg("cli_unzip: trimming output size to maxfilesize (" STDu64 ")\n",
+                                ctx->engine->maxfilesize);
+                     csize = ctx->engine->maxfilesize;
+@@ -229,6 +230,7 @@
+                 if (*avail_out != sizeof(obuf)) {
+                     written += sizeof(obuf) - (*avail_out);
+                     if (ctx->engine->maxfilesize && written > ctx->engine->maxfilesize) {
++                        cli_append_potentially_unwanted_if_heur_exceedsmax(ctx, "Heuristics.Limits.Exceeded.MaxFileSize");
+                         cli_dbgmsg("cli_unzip: trimming output size to maxfilesize (" STDu64 ")\n",
+                                    ctx->engine->maxfilesize);
+                         res = Z_STREAM_END;
+@@ -273,6 +275,7 @@
+                 if (strm.avail_out != sizeof(obuf)) {
+                     written += sizeof(obuf) - strm.avail_out;
+                     if (ctx->engine->maxfilesize && written > ctx->engine->maxfilesize) {
++                        cli_append_potentially_unwanted_if_heur_exceedsmax(ctx, "Heuristics.Limits.Exceeded.MaxFileSize");
+                         cli_dbgmsg("cli_unzip: trimming output size to maxfilesize (" STDu64 ")\n", ctx->engine->maxfilesize);
+                         res = BZ_STREAM_END;
+                         break;
+@@ -308,6 +311,7 @@
+                 if (strm.avail_out != sizeof(obuf)) {
+                     written += sizeof(obuf) - strm.avail_out;
+                     if (ctx->engine->maxfilesize && written > ctx->engine->maxfilesize) {
++                        cli_append_potentially_unwanted_if_heur_exceedsmax(ctx, "Heuristics.Limits.Exceeded.MaxFileSize");
+                         cli_dbgmsg("cli_unzip: trimming output size to maxfilesize (" STDu64 ")\n", ctx->engine->maxfilesize);
+                         res = 0;
+                         break;

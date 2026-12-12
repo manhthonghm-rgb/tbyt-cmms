@@ -1,0 +1,54 @@
+# Source and toolchain provenance is checked before the scanner is built.
+FROM rust@sha256:437507c3e719e4f968033b88d851ffa9f5aceeb2dcc2482cc6cb7647811a55eb AS rust-toolchain
+FROM python@sha256:f21c0d5a44c56805654c15abccc1b2fd576c8d93aca0a3f74b4aba2dc92510e2 AS python
+FROM clamav/clamav-debian@sha256:06058d49cdd87e394660e7f78e2156236ce74c26133e2b4128c4827c0a4680aa AS frozen-base
+USER root
+# Historical signed Debian repositories freeze the full apt dependency resolution.
+RUN sed -i 's|http://deb.debian.org/debian-security|https://snapshot.debian.org/archive/debian-security/20261113T000000Z|g; s|http://deb.debian.org/debian|https://snapshot.debian.org/archive/debian/20261113T000000Z|g; /Signed-By:/a Check-Valid-Until: no' /etc/apt/sources.list.d/debian.sources
+
+FROM frozen-base AS scanner-build
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential cmake pkg-config libbz2-dev zlib1g-dev libxml2-dev libpcre2-dev libssl-dev libjson-c-dev libcurl4-openssl-dev libncurses-dev libclang-dev check ca-certificates git
+COPY --from=rust-toolchain /usr/local/cargo /usr/local/cargo
+COPY --from=rust-toolchain /usr/local/rustup /usr/local/rustup
+ENV CARGO_HOME=/usr/local/cargo RUSTUP_HOME=/usr/local/rustup PATH=/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin SOURCE_DATE_EPOCH=1794881154
+ADD --checksum=sha256:90284644e5568732c15fc4f4312fd0f09ac14c14e5b29fba3909d4da4e281b1e https://github.com/Cisco-Talos/clamav/releases/download/clamav-1.5.5/clamav-1.5.5.tar.gz /tmp/clamav.tar.gz
+WORKDIR /src
+# Use the build user's ownership for sources in a user-namespaced builder.
+RUN tar --no-same-owner -xzf /tmp/clamav.tar.gz --strip-components=1 && cp Cargo.lock /tmp/Cargo.lock.original
+COPY deploy/patches/clamav-1.5.5-zip-limit.patch /tmp/zip-limit.patch
+RUN echo "24ce2137c68abe89be6fd0072068c65295f7c0c5b3ffae7e7bed5676b0b7da9b  /tmp/zip-limit.patch" | sha256sum -c - && patch --batch --fuzz=0 -p1 < /tmp/zip-limit.patch && cargo fetch --locked
+RUN cmake -S . -B /build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBDIR=lib -DAPP_CONFIG_DIRECTORY=/etc/clamav -DCVD_CERTS_DIRECTORY=/usr/share/cmms-clamav/certs -DCMAKE_BUILD_TYPE=Release -DENABLE_MILTER=OFF -DENABLE_CLAMONACC=OFF -DENABLE_TESTS=OFF && cmake --build /build --parallel 2 && cmp Cargo.lock /tmp/Cargo.lock.original && DESTDIR=/stage cmake --install /build
+RUN mkdir -p /stage/usr/share/cmms-clamav && printf '%s\n' 'clamav_release=1.5.5' 'clamav_source_commit=fef3d620025bbf4342535157fe553bd37c5fa801' 'upstream_fix=9f84fb3404b9a66c782e33f3e2b0da5e3d32af76' 'debian_snapshot=20261113T000000Z' 'rust_image=sha256:437507c3e719e4f968033b88d851ffa9f5aceeb2dcc2482cc6cb7647811a55eb' > /stage/usr/share/cmms-clamav/provenance.txt && sha256sum /tmp/clamav.tar.gz /tmp/zip-limit.patch Cargo.lock /stage/usr/lib/libclamav.so.12.1.0 /stage/usr/share/cmms-clamav/certs/clamav.crt >> /stage/usr/share/cmms-clamav/provenance.txt && dpkg-query -W > /stage/usr/share/cmms-clamav/build-packages.txt
+
+FROM frozen-base AS application
+COPY --from=python /usr/local /usr/local
+COPY --from=scanner-build /stage/usr/ /usr/
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONUTF8=1 TZ=UTC PORT=10000 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libsqlite3-0 libffi8 liblzma5 libreadline8 libuuid1 libexpat1 fonts-dejavu-core && rm -rf /var/lib/apt/lists/*
+WORKDIR /opt/cmms
+COPY ci/requirements-build.lock ci/requirements-build.lock
+COPY ci/requirements-runtime.lock ci/requirements-runtime.lock
+COPY requirements-web.lock requirements-web.lock
+RUN test -s /usr/share/cmms-clamav/certs/clamav.crt && ldconfig && python --version && clamd --version | grep -E '^ClamAV 1[.]5[.]5(/|$)' && freshclam --version | grep -E '^ClamAV 1[.]5[.]5(/|$)' && python -c "import sqlite3,ssl,ctypes,bz2,lzma,readline,pyexpat,uuid" && python -m pip install --no-cache-dir -r ci/requirements-build.lock && python -m pip install --no-cache-dir --no-build-isolation -c ci/requirements-runtime.lock -r requirements-web.lock && python -m pip check
+COPY --chmod=0555 . .
+RUN rm -rf demo tests
+RUN test "$(id -u clamav)" = 1000 && test "$(id -g clamav)" = 1000 && test -x /bin/bash && usermod --shell /bin/bash clamav && install -d -m 0700 -o 1000 -g 1000 /var/lib/clamav/.ssh
+USER 1000:1000
+HEALTHCHECK NONE
+EXPOSE 10000
+ENTRYPOINT []
+CMD ["python", "-B", "deploy/runtime.py", "maintenance"]
+
+# Explicit QA target only. The default/final runtime image has no test fixtures.
+FROM application AS native-qualification
+USER root
+RUN install -d -m 0700 -o 1000 -g 1000 /var/data
+COPY --from=scanner-build /src/unit_tests/input/clamav.hdb /qa/fixtures/clamav.hdb
+COPY --from=scanner-build /src/unit_tests/input/xor_testfile.py /qa/fixtures/xor_testfile.py
+COPY --from=scanner-build /src/unit_tests/input/clamav_hdb_scanfiles/clam.bz2.zip.xor /qa/fixtures/clam.bz2.zip.xor
+COPY --from=scanner-build /src/unit_tests/input/clamav_hdb_scanfiles/clam.d64.zip.xor /qa/fixtures/clam.d64.zip.xor
+COPY --from=scanner-build /src/unit_tests/input/clamav_hdb_scanfiles/clam.impl.zip.xor /qa/fixtures/clam.impl.zip.xor
+USER 1000:1000
+CMD ["python", "-B", "ci/native_backup_qualification.py"]
+
+FROM application AS runtime
